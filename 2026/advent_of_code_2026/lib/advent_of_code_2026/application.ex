@@ -9,7 +9,6 @@ defmodule AdventOfCode2026.Application do
   def start(_type, _args) do
     children = [
       AdventOfCode2026Web.Telemetry,
-      {DNSCluster, query: Application.get_env(:advent_of_code_2026, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: AdventOfCode2026.PubSub},
       # Start a worker by calling: AdventOfCode2026.Worker.start_link(arg)
       # {AdventOfCode2026.Worker, arg},

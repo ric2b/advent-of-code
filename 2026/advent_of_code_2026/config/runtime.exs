@@ -53,8 +53,6 @@ if config_env() == :prod do
 
   host = System.get_env("PHX_HOST") || "example.com"
 
-  config :advent_of_code_2026, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
-
   config :advent_of_code_2026, AdventOfCode2026Web.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
     http: [

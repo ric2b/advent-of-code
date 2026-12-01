@@ -10,20 +10,12 @@ defmodule AdventOfCode2026Web.Router do
     plug :put_secure_browser_headers
   end
 
-  pipeline :api do
-    plug :accepts, ["json"]
-  end
-
   scope "/", AdventOfCode2026Web do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", IndexLive
+    live "/day/:day", DayLive
   end
-
-  # Other scopes may use custom stacks.
-  # scope "/api", AdventOfCode2026Web do
-  #   pipe_through :api
-  # end
 
   # Enable LiveDashboard in development
   if Application.compile_env(:advent_of_code_2026, :dev_routes) do

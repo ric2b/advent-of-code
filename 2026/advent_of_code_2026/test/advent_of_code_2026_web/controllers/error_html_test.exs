@@ -9,6 +9,7 @@ defmodule AdventOfCode2026Web.ErrorHTMLTest do
   end
 
   test "renders 500.html" do
-    assert render_to_string(AdventOfCode2026Web.ErrorHTML, "500", "html", []) == "Internal Server Error"
+    assert render_to_string(AdventOfCode2026Web.ErrorHTML, "500", "html", []) ==
+             "Internal Server Error"
   end
 end
