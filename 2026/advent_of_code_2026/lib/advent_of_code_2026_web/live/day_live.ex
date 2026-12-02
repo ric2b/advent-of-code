@@ -41,7 +41,13 @@ defmodule AdventOfCode2026Web.DayLive do
         assign(socket, part, nil)
       else
         module = socket.assigns.module
-        assign_async(socket, part, fn -> {:ok, %{part => apply(module, part, [input])}} end)
+
+        assign_async(
+          socket,
+          part,
+          fn -> {:ok, %{part => apply(module, part, [input])}} end,
+          reset: true
+        )
       end
     end)
   end
@@ -81,10 +87,18 @@ defmodule AdventOfCode2026Web.DayLive do
       <h2 class="font-semibold">{@label}</h2>
       <.async_result :let={answer} assign={@result}>
         <:loading>Solving...</:loading>
-        <:failed :let={reason}>Failed: {inspect(reason)}</:failed>
+        <%!-- <:failed :let={reason}>Failed: {inspect(reason)}</:failed> --%>
+        <%!-- <:failed>Solution crashed for given input</:failed> --%>
+        <:failed :let={reason}>Solution crashed: {crash_message(reason)}</:failed>
         <code>{inspect(answer)}</code>
       </.async_result>
     </div>
     """
   end
+
+  defp crash_message({:exit, {error, stacktrace}}) do
+    :error |> Exception.normalize(error, stacktrace) |> Exception.message()
+  end
+
+  defp crash_message(_reason), do: "unknown error"
 end
