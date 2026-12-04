@@ -43,7 +43,7 @@ defmodule Mix.Tasks.Aoc.Gen.Day do
     end
 
     @impl true
-    def part1(input) do
+    def part2(_input) do
     end
   end
   """)
