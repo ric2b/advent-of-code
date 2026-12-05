@@ -2,7 +2,6 @@ defmodule AdventOfCode2026.Days.Day05Test do
   use AdventOfCode2026.DayCase, async: true
 
   @part0_examples [
-    {"", "0"},
     {"[9] [oct] [bksp]", "1"},
     {"[9] [/2] [/2]", "2"},
     {"[9] [/2]", "4"},

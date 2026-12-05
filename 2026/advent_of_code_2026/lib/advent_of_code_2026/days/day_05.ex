@@ -33,7 +33,6 @@ defmodule AdventOfCode2026.Days.Day05 do
     |> parse_buttons()
     |> reachable_screens()
     |> Enum.map(&String.to_integer/1)
-    |> Enum.uniq()
     |> Enum.sum()
   end
 
@@ -42,7 +41,7 @@ defmodule AdventOfCode2026.Days.Day05 do
       for screen <- known_screens,
           button <- buttons,
           into: known_screens do
-        fancy_microwave([button], screen)
+        press(button, screen)
       end
 
     if reached == known_screens,
@@ -64,24 +63,27 @@ defmodule AdventOfCode2026.Days.Day05 do
   # end
 
   defp fancy_microwave(button_presses, initial_screen \\ "0") do
-    Enum.reduce(button_presses, initial_screen, fn button, screen ->
-      case button do
-        {:append, a} -> case screen do "0" -> a; s -> s <> a end
-        {:multiply, a} -> screen |> String.to_integer() |> Kernel.*(String.to_integer(a)) |> Integer.to_string
-        {:divide, a} -> screen |> String.to_integer() |> div(String.to_integer(a)) |> Integer.to_string
-        {:replace, a, b} -> String.replace(screen, a, b)
-        {:oct} -> screen |> String.to_integer() |> Integer.to_string(8)
-        {:bksp} -> case String.slice(screen, 0..-2//1) do "" -> "0"; s -> s end
-      end
-      |> then(fn out -> if String.length(out) <= 4, do: out, else: screen end)
-    end)
+    Enum.reduce(button_presses, initial_screen, &press/2)
   end
+
+  defp press(button, screen) do
+    raw_press(button, screen)
+    |> then(fn out -> if String.length(out) <= 4, do: out, else: screen end)
+  end
+
+  defp raw_press({:append, a}, "0"), do: a
+  defp raw_press({:append, a}, screen), do: screen <> a
+  defp raw_press({:multiply, a}, screen), do: to_string(String.to_integer(screen) * String.to_integer(a))
+  defp raw_press({:divide, a}, screen), do: to_string(div(String.to_integer(screen), String.to_integer(a)))
+  defp raw_press({:replace, a, b}, screen), do: String.replace(screen, a, b)
+  defp raw_press({:oct}, screen), do: screen |> String.to_integer() |> Integer.to_string(8)
+  defp raw_press({:bksp}, <<_digit>>), do: "0"
+  defp raw_press({:bksp}, screen), do: String.slice(screen, 0..-2//1)
 
   defp parse_buttons(input) do
     input
     |> String.split(" ")
     |> Enum.map(&parse_button/1)
-    |> Enum.reject(&is_nil/1)
   end
 
   defp parse_button(raw_button) do
